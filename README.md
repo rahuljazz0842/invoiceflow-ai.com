@@ -1,5 +1,7 @@
 # InvoiceFlow website
 
+**Live website:** [www.invoiceflowx.com](https://www.invoiceflowx.com/)
+
 InvoiceFlow includes a public website and a signed-in browser workspace at /app. See [current features](FEATURES.md) and the [proposed AI roadmap](AI_FEATURES.md).
 
 ## Current website featuresThis inventory describes features present in the website source. Availability depends on authentication, account permissions, membership, and configured backend services. AI features are described separately in [AI roadmap](AI_FEATURES.md).
@@ -95,5 +97,6 @@ Open http://127.0.0.1:4173/. Configure the deployed host to serve index.html for
 Sign in on both Android and the web. Create a test client and issue a test invoice, download its PDF, record a partial payment, and add an expense. Refresh both clients. The web and Android invoice balances and client totals should agree, and Analytics should show the payment and expense when their dates are within the reporting period. Preserve the test account's login and keep sample business details out of live customer accounts.
 
 The browser PDF download renders invoice content to PDF. The separate Print invoice action uses the shared Android invoice template. File sharing uses the browser share picker when it supports files and otherwise saves a copy.
+
 
 

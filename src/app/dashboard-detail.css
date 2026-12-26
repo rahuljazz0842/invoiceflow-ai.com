@@ -1,0 +1,73 @@
+.workspace .dashboard-grid > section {
+  min-width: 0;
+  padding: clamp(18px, 2vw, 26px);
+  border-radius: 16px;
+  box-shadow: 0 2px 5px rgb(15 23 42 / 4%), 0 8px 22px rgb(15 23 42 / 3%);
+}
+.workspace .dashboard-grid h2 {
+  font-size: 1.06rem;
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+.dashboard-grid .revenue-panel .field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--app-muted);
+  font-size: .8rem;
+}
+.dashboard-grid .revenue-panel select { min-height: 36px; width: auto; }
+.dashboard-grid .cash-chart { margin-top: 22px; }
+.dashboard-grid .chart-key { justify-content: flex-start; margin-bottom: 8px; }
+.invoice-mix { display: grid; gap: 16px; padding-top: 18px; }
+.mix-wheel {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin-inline: auto;
+}
+.mix-wheel > div {
+  display: grid;
+  align-content: center;
+  text-align: center;
+  width: 77%;
+  aspect-ratio: 1;
+  border-radius: inherit;
+  background: var(--dx-surface, white);
+}
+.mix-wheel strong { font-size: 1.6rem; line-height: 1.1; }
+.invoice-mix small { color: var(--app-muted); font-size: .78rem; }
+.invoice-mix li {
+  display: grid;
+  grid-template-columns: 8px 1fr auto 38px;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+}
+.invoice-mix li i { width: 8px; height: 8px; border-radius: 50%; }
+.invoice-mix li small { text-align: right; }
+.workspace .collection-row { padding: 10px 0; margin: 0; row-gap: 7px; }
+.workspace .collection-row .text-action,
+.workspace .client-panel .text-action { min-height: 32px; text-decoration: none; font-weight: 600; }
+.workspace .collection-row .text-action:hover,
+.workspace .client-panel .text-action:hover { text-decoration: underline; }
+.workspace .collection-row progress {
+  appearance: none;
+  height: 6px;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e4e9ef;
+}
+.collection-row progress::-webkit-progress-bar { background: #e4e9ef; }
+.collection-row progress::-webkit-progress-value { background: #059669; border-radius: 8px; }
+.collection-row progress::-moz-progress-bar { background: #059669; border-radius: 8px; }
+.workspace .client-panel :is(td,th):last-child { text-align: end; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) {
+  .dashboard-grid .revenue-panel .split-heading { align-items: flex-start; }
+  .dashboard-grid .revenue-panel .field { flex-wrap: wrap; }
+}

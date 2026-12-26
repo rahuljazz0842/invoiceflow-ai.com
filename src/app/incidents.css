@@ -1,0 +1,22 @@
+.incident-monitor { display:grid; gap:16px; color:#193e30; background:#f3f6f1; border-radius:14px; padding:clamp(12px,3vw,32px); }
+.incident-monitor header,.incident-monitor footer { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.incident-monitor header { background:#183e31; color:white; border-radius:10px; padding:20px; }
+.incident-monitor header h2 {color:white}.incident-monitor header span,.incident-monitor footer {font-size:.85rem}
+.monitor-sources {display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.monitor-sources button,.incident-monitor article {background:white;border:1px solid #cfdfd3;padding:18px;border-radius:10px;text-align:left}
+.monitor-sources button[aria-pressed=true]{border-color:#26734a}.monitor-sources strong{display:block;font-size:2rem}
+.monitor-chart {display:flex;gap:3px;height:128px;margin:16px 0 6px;border-bottom:1px solid #859e90}
+.monitor-chart div{flex:1;display:flex;align-items:end}.monitor-chart i{width:100%;background:#418458}
+.monitor-table{overflow:auto}.monitor-table table{width:100%;text-align:left}.monitor-table :is(td,th){padding:10px;border-bottom:1px solid #dde6df}
+.incident-monitor .actions{margin:12px 0}.incident-monitor :is(input,select){border:1px solid #c2d1c5;padding:8px;border-radius:6px;max-width:100%}
+
+.incident-monitor { background: transparent; padding: clamp(14px, 2vw, 24px); gap: 14px; }
+.incident-monitor header { background: transparent; color: #496456; padding: 0 0 12px; border-radius: 0; border-bottom: 1px solid #dce7df; }
+.incident-monitor header h2 { color: #193e30; }
+.monitor-sources { gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.monitor-sources button { background: #f5f8f5; padding: 10px clamp(8px, 1.5vw, 16px); }
+.monitor-sources button[aria-pressed=true] { background: #e2f3e8; }
+.monitor-sources strong { font-size: 1.5rem; }
+.monitor-sources small { display: none; }
+.incident-monitor article { padding: 14px; }
+.monitor-empty { color: #496456; background: #f5f8f5; border-radius: 8px; padding: 14px; }

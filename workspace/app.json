@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "InvoiceFlow Play",
+    "slug": "invoiceflow-play",
+    "version": "1.0.3",
+    "orientation": "default",
+    "icon": "./assets/images/icon.png",
+    "scheme": "invoiceflow-play",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.everstoneenterprises.invoiceflow"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#245C46",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.everstoneenterprises.invoiceflow",
+      "versionCode": 4
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-blank.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#F5F5F0",
+          "dark": {
+            "image": "./assets/images/splash-blank.png",
+            "backgroundColor": "#111C18"
+          }
+        }
+      ],
+      "expo-secure-store",
+      "expo-sharing",
+      "expo-mail-composer"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "baseUrl": "/app"
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": false
+      },
+      "eas": {
+        "projectId": "d26065f5-e8a0-4396-a7f6-7fb582beda40"
+      }
+    },
+    "owner": "rahul-expense"
+  }
+}

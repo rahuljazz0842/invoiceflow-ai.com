@@ -1,0 +1,84 @@
+.workspace-dialog[open] {
+  --dialog-surface: #fff;
+  --dialog-ink: #182d29;
+  --dialog-border: #d9e4e0;
+  --dialog-tint: #f4f8f6;
+  --dialog-accent: #087653;
+  --dialog-pad: clamp(16px, 3vw, 28px);
+  box-sizing: border-box;
+  padding: 0 var(--dialog-pad) var(--dialog-pad);
+  color: var(--dialog-ink);
+  background: var(--dialog-surface);
+  border: 1px solid var(--dialog-border);
+  --modal-radius: 20px;
+  border-radius: var(--modal-radius);
+  box-shadow: 0 24px 80px rgb(16 35 30 / 24%);
+  scrollbar-width: thin;
+  scrollbar-color: #abbbb4 var(--dialog-surface);
+  scroll-padding-block: 80px;
+}
+.workspace-dialog[open]:has(.invoice-dialog-actions) {
+  width: min(920px, calc(100vw - 32px));
+  max-height: min(90dvh, 920px);
+  padding-bottom: 0;
+}
+.workspace-dialog.workspace-sheet[open],
+.workspace-dialog[open] {
+  border-radius: var(--modal-radius);
+  clip-path: inset(0 round var(--modal-radius));
+}
+.workspace-dialog[open]::backdrop { background: rgb(19 32 34 / 45%); backdrop-filter: blur(3px); }
+.workspace-dialog[open] .dialog-heading {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin: 0 calc(-1 * var(--dialog-pad)) 20px;
+  padding: 16px var(--dialog-pad);
+  border-bottom: 1px solid var(--dialog-border);
+  background: linear-gradient(110deg, var(--dialog-tint), var(--dialog-surface) 80%);
+}
+.workspace-dialog[open] .dialog-heading h2 {
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+.workspace-dialog[open] .dialog-heading button[aria-label="Close dialog"] {
+  width: 34px; height: 34px; flex-basis: 34px;
+  border-radius: 10px; border: 1px solid var(--dialog-border);
+  background: var(--dialog-surface); color: var(--dialog-ink);
+}
+.workspace-dialog[open] :focus-visible { outline: 2px solid var(--dialog-accent); outline-offset: 2px; }
+.workspace-dialog[open] .form-grid { gap: 14px 18px; }
+.workspace-dialog[open] .field { font-weight: 550; gap: 6px; }
+.workspace-dialog[open] .field :is(input, select, textarea) {
+  background: var(--dialog-surface); color: var(--dialog-ink); border-color: var(--dialog-border);
+}
+.workspace-dialog[open] .form-section { margin: 24px 0 12px; font-size: 1rem; }
+.workspace-dialog[open] .row-editor {
+  padding: 14px 18px 18px; border: 1px solid var(--dialog-border);
+  border-radius: 12px; background: var(--dialog-tint);
+}
+.workspace-dialog[open] .row-editor legend { color: var(--dialog-accent); font-size: .85rem; }
+.workspace-dialog[open] .invoice-total { border-top: 1px solid var(--dialog-border); margin-top: 20px; }
+.workspace-dialog[open] .invoice-dialog-actions {
+  position: sticky; bottom: 0; z-index: 2;
+  margin-inline: calc(-1 * var(--dialog-pad)); padding: 12px var(--dialog-pad);
+  justify-content: flex-end; border-top: 1px solid var(--dialog-border);
+  background: var(--dialog-surface);
+}
+.workspace-dialog[open] .invoice-dialog-actions button[value="Sent"] { order: 1; }
+.workspace[data-appearance=dark] .workspace-dialog[open] {
+  --dialog-surface: #1e293b; --dialog-ink: #f1f5f9; --dialog-border: #465568;
+  --dialog-tint: #243442; --dialog-accent: #6ee7b7;
+}
+@media (prefers-color-scheme: dark) {
+  .workspace[data-appearance=system] .workspace-dialog[open] {
+    --dialog-surface: #1e293b; --dialog-ink: #f1f5f9; --dialog-border: #465568;
+    --dialog-tint: #243442; --dialog-accent: #6ee7b7;
+  }
+}
+@media (max-width: 560px) {
+  .workspace-dialog[open] .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .workspace-dialog[open] .invoice-dialog-actions { gap: 6px; }
+  .workspace-dialog[open] .invoice-dialog-actions button { flex: 1 1 auto; padding-inline: 8px; }
+}
